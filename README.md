@@ -1,43 +1,76 @@
+
 # Translating Handwritten Equations
 
-Converts images of handwritten math equations into LaTeX. Final project for CS 4100: Artificial Intelligence.
+This project uses computer vision and deep learning to translate images of handwritten mathematical equations into LaTeX. Three model architectures are implemented and compared: CNN, BiLSTM, and Transformer.
 
 ## Overview
 
-We trained and compared three models on the CROHME 2023 dataset, using PyTorch and PyTorch Lightning.
+Handwritten mathematical equations are processed and converted into machine-readable LaTeX expressions. The project explores different approaches to mathematical symbol recognition and sequence prediction using PyTorch and PyTorch Lightning.
 
-| Model | Location | Approach |
-|---|---|---|
-| Transformer | [`transformer-model/`](transformer-model/) | DenseNet-121 encoder + Transformer decoder |
-| BiLSTM | [`BiLSTM.ipynb`](BiLSTM.ipynb) | CNN features + LSTM, trained with CTC loss |
-| CNN | [`CNN_implementation/`](CNN_implementation/) | Splits the equation into symbols and classifies each one |
+## Dataset
 
-Models are evaluated with BLEU score and exact match rate.
+The models are trained on the CROHME 2023 dataset (Competition on Recognition of Online Handwritten Mathematical Expressions), which contains handwritten mathematical expressions and their corresponding annotations.
 
-## Inputs and Outputs
+## Model Architectures
 
-| Input | Output |
+### Convolutional Neural Network (CNN)
+
+The handwritten equation is segmented into individual mathematical symbols. A CNN classifies each symbol, and the predictions are used to reconstruct the mathematical expression.
+
+### Bidirectional Long Short-Term Memory (BiLSTM)
+
+A CNN extracts features from the input image, which are passed into a recurrent network to predict the sequence of mathematical symbols. The model is trained using Connectionist Temporal Classification (CTC) loss.
+
+### Transformer
+
+A DenseNet-121 encoder extracts visual features from the handwritten equation. A Transformer decoder processes these features to generate the corresponding LaTeX expression.
+
+## Model Evaluation
+
+The models are evaluated using two metrics:
+
+- **BLEU Score:** Measures the similarity between the predicted and expected LaTeX sequences.
+- **Exact Match Rate:** Measures the percentage of predictions that exactly match the expected output.
+
+## Repository Structure
+
+| File / Directory | Description |
 |---|---|
-| Image of a handwritten equation | Predicted LaTeX string |
+| `CNN_implementation/` | Symbol segmentation and CNN classification |
+| `transformer-model/` | Transformer architecture and inference |
+| `BiLSTM.ipynb` | BiLSTM implementation and training |
+| `OnlineDataPrep.ipynb` | Dataset preparation and preprocessing |
+| `hf_tokenizer.py` | Tokenizer implementation |
 
 ## Requirements
+
+- Python 3
+- PyTorch and PyTorch Lightning
+- Torchvision
+- OpenCV
+- Hugging Face Tokenizers
+- NLTK
+- Pillow
+- Matplotlib
+
+Install dependencies:
 
 ```bash
 pip install torch torchvision lightning tokenizers nltk opencv-python pillow matplotlib tqdm
 ```
 
-Put the CROHME 2023 InkML files in `TC11_CROHME23/INKML/`.
+## Running the Project
 
-## Run
-
-**Transformer** (set `MODEL_PATH` in `runner.py` first):
+Clone the repository:
 
 ```bash
-cd transformer-model
-python runner.py
+git clone https://github.com/LalCelik/Translating-Handwritten-Equations.git
+cd Translating-Handwritten-Equations
 ```
 
-**CNN** (more details on the `lal-try` branch):
+Place the CROHME 2023 InkML dataset in `TC11_CROHME23/INKML/`.
+
+### CNN
 
 ```bash
 cd CNN_implementation/cnn_model
@@ -47,8 +80,21 @@ python train_script.py
 python predict_and_render.py
 ```
 
-**BiLSTM:** run `BiLSTM.ipynb` in Google Colab.
+### BiLSTM
+
+Run `BiLSTM.ipynb` in Google Colab.
+
+### Transformer
+
+Set `MODEL_PATH` in `runner.py` before running:
+
+```bash
+cd transformer-model
+python runner.py
+```
 
 ## Contributors
 
-Lal Celik, Griffin Cooper, Kaito Minami
+- Lal Celik
+- Griffin Cooper
+- Kaito Minami

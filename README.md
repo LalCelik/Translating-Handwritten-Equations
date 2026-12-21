@@ -34,13 +34,19 @@ The models are evaluated using two metrics:
 
 ## Repository Structure
 
-| File / Directory | Description |
-|---|---|
-| `CNN_implementation/` | Symbol segmentation and CNN classification |
-| `transformer-model/` | Transformer architecture and inference |
-| `BiLSTM.ipynb` | BiLSTM implementation and training |
-| `OnlineDataPrep.ipynb` | Dataset preparation and preprocessing |
-| `hf_tokenizer.py` | Tokenizer implementation |
+```
+.
+├── data_prep/
+│   ├── online_data_prep.ipynb   # Dataset preparation and preprocessing
+│   └── crohme2lg.pl             # CROHME InkML → label graph converter
+└── models/
+    ├── cnn/                     # Symbol segmentation + CNN classification
+    │   ├── hf_tokenizer.py      # Tokenizer used by the CNN pipeline
+    │   └── results/             # Loss curves and saved tokenizer
+    ├── bilstm/
+    │   └── bilstm.ipynb         # BiLSTM implementation and training
+    └── transformer/             # Transformer architecture and inference
+```
 
 ## Requirements
 
@@ -73,7 +79,7 @@ Place the CROHME 2023 InkML dataset in `TC11_CROHME23/INKML/`.
 ### CNN
 
 ```bash
-cd CNN_implementation/cnn_model
+cd models/cnn
 python parse_and_cache.py
 python segment_and_label_symbols.py
 python train_script.py
@@ -82,14 +88,14 @@ python predict_and_render.py
 
 ### BiLSTM
 
-Run `BiLSTM.ipynb` in Google Colab.
+Run `models/bilstm/bilstm.ipynb` in Google Colab.
 
 ### Transformer
 
 Set `MODEL_PATH` in `runner.py` before running:
 
 ```bash
-cd transformer-model
+cd models/transformer
 python runner.py
 ```
 
